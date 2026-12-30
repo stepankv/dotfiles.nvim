@@ -1,7 +1,6 @@
 -- Scrollbar
 return {
   "petertriho/nvim-scrollbar",
-  branch = "refactor/v2",
   dependencies = { "lewis6991/gitsigns.nvim" },
   opts = {
     scrollbar = {
