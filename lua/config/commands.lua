@@ -15,7 +15,7 @@ autocmd("FileType", {
   callback = function(event)
     vim.bo[event.buf].buflisted = false
     vim.keymap.set("n", "q", "<cmd>close<cr>", {
-      buffer = event.buf,
+      buf = event.buf,
       silent = true,
       desc = "Quit buffer",
     })
@@ -29,8 +29,9 @@ autocmd("FileType", {
     "DiffviewFileHistory",
     "DiffviewFiles",
   },
-  callback = function(_)
+  callback = function(event)
     vim.keymap.set("n", "q", "<cmd>DiffviewClose<cr>", {
+      buf = event.buf,
       desc = "Close Diffview",
     })
   end,
